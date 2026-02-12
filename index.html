@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surat Valentine</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    background:linear-gradient(#f5e6d3,#e8c9a8);
+    font-family:'Great Vibes', cursive;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    position:relative;
+}
+
+/* GRAIN EFFECT */
+body::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:url("https://grainy-gradients.vercel.app/noise.svg");
+    opacity:0.15;
+    pointer-events:none;
+}
+
+/* CANDLE */
+.candle{
+    position:absolute;
+    bottom:20px;
+    width:20px;
+    height:80px;
+    background:#fff3c4;
+    border-radius:5px;
+}
+.candle.left{ left:20px; }
+.candle.right{ right:20px; }
+
+.flame{
+    width:15px;
+    height:25px;
+    background:orange;
+    border-radius:50%;
+    position:absolute;
+    top:-20px;
+    left:2.5px;
+    animation:flicker 0.2s infinite alternate;
+}
+
+@keyframes flicker{
+    from{transform:scale(1);}
+    to{transform:scale(1.1);}
+}
+
+.container{
+    text-align:center;
+    z-index:2;
+}
+
+.envelope{
+    width:280px;
+    height:180px;
+    background:#d8b48c;
+    position:relative;
+    margin:auto;
+    border-radius:5px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+    transition:1s;
+}
+
+.flap{
+    width:0;
+    height:0;
+    border-left:140px solid transparent;
+    border-right:140px solid transparent;
+    border-bottom:90px solid #c89f78;
+    position:absolute;
+    top:-90px;
+    left:0;
+    transform-origin:bottom;
+    transition:1s;
+}
+
+.wax{
+    width:50px;
+    height:50px;
+    background:#8b0000;
+    border-radius:50%;
+    position:absolute;
+    top:65px;
+    left:115px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:20px;
+    transition:1s;
+}
+
+.melt{
+    animation:melt 1s forwards;
+}
+
+@keyframes melt{
+    to{ transform:scaleY(0.2); opacity:0; }
+}
+
+.letter{
+    width:240px;
+    height:150px;
+    background:#fffaf0;
+    position:absolute;
+    top:15px;
+    left:20px;
+    padding:10px;
+    transform:translateY(140px);
+    transition:1s;
+    border-radius:5px;
+    overflow:auto;
+}
+
+.open .flap{
+    transform:rotateX(180deg);
+}
+
+.open .letter{
+    transform:translateY(-110px);
+}
+
+button{
+    padding:10px 20px;
+    margin:8px;
+    border:none;
+    border-radius:20px;
+    background:#7a1f1f;
+    color:white;
+    cursor:pointer;
+    font-family:inherit;
+}
+
+button:hover{ background:#a83232; }
+
+.gift{
+    width:113px;
+    height:113px;
+    background:#ff4d6d;
+    margin:auto;
+    border-radius:5px;
+    margin-top:10px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:40px;
+    cursor:pointer;
+    animation:bounce 1s infinite alternate;
+}
+
+@keyframes bounce{
+    from{transform:translateY(0);}
+    to{transform:translateY(-10px);}
+}
+
+/* PETALS */
+.petal{
+    position:absolute;
+    color:pink;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    from{transform:translateY(-10vh);}
+    to{transform:translateY(110vh);}
+}
+
+/* SPARKLE */
+.sparkle{
+    position:absolute;
+    color:white;
+    animation:shine 1s infinite alternate;
+}
+
+@keyframes shine{
+    from{opacity:0.3;}
+    to{opacity:1;}
+}
+
+/* MOBILE */
+@media(max-width:480px){
+    .envelope{ width:220px; height:150px;}
+    .letter{ width:190px; height:120px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" src="music.mp3" autoplay loop></audio>
+<audio id="openSound" src="open.mp3"></audio>
+
+<div class="candle left"><div class="flame"></div></div>
+<div class="candle right"><div class="flame"></div></div>
+
+<div class="container">
+
+<div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="wax" id="wax">❤</div>
+    <div class="letter">
+Hai Lina, sehat selalu ya.  
+Aku mau ngasih kamu momen manis kayak di film film.  
+
+Happy Valentane Single People, hihihi  
+
+BTW, Aku kangeenn beetttttt loh!!
+
+<div class="gift" onclick="giftClick()">🎁</div>
+    </div>
+</div>
+
+<h2>Aku punya surat buat Kamu. Dibuka ya!</h2>
+<div id="buttons">
+<button onclick="openEnvelope()">Ok</button>
+</div>
+
+</div>
+
+<script>
+
+function openEnvelope(){
+    document.getElementById("wax").classList.add("melt");
+
+    setTimeout(()=>{
+        document.getElementById("envelope").classList.add("open");
+        document.getElementById("openSound").play();
+        createSparkle();
+    },1000);
+}
+
+function giftClick(){
+    alert("🎁 Hadiah: Pelukan Virtual 100x 🤗🤗🤗");
+}
+
+function createPetals(){
+    for(let i=0;i<20;i++){
+        let petal=document.createElement("div");
+        petal.className="petal";
+        petal.innerHTML="🌸";
+        petal.style.left=Math.random()*100+"vw";
+        petal.style.animationDuration=(Math.random()*5+5)+"s";
+        document.body.appendChild(petal);
+    }
+}
+createPetals();
+
+function createSparkle(){
+    for(let i=0;i<15;i++){
+        let sp=document.createElement("div");
+        sp.className="sparkle";
+        sp.innerHTML="✨";
+        sp.style.left=Math.random()*100+"vw";
+        sp.style.top=Math.random()*100+"vh";
+        document.body.appendChild(sp);
+    }
+}
+
+</script>
+
+</body>
+</html>
