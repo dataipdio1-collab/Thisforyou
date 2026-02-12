@@ -3,38 +3,206 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Surat Valentine</title>
+<title>Surat Vintage</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
 
 <style>
+
 body{
     margin:0;
-    background:linear-gradient(#f5e6d3,#e8c9a8);
-    font-family:'Great Vibes', cursive;
+    background:#3b2b20;
+    font-family:'Cormorant Garamond', serif;
     display:flex;
     justify-content:center;
     align-items:center;
     height:100vh;
     overflow:hidden;
-    position:relative;
+    color:#3a2a1a;
 }
 
-/* GRAIN EFFECT */
+/* VINTAGE FILM EFFECT */
+body::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:radial-gradient(circle, transparent 40%, rgba(0,0,0,0.7));
+    pointer-events:none;
+}
+
 body::after{
     content:"";
     position:absolute;
     width:100%;
     height:100%;
     background:url("https://grainy-gradients.vercel.app/noise.svg");
-    opacity:0.15;
+    opacity:0.25;
+    animation:flicker 0.15s infinite;
     pointer-events:none;
 }
 
-/* CANDLE */
-.candle{
+@keyframes flicker{
+    0%{opacity:0.25;}
+    50%{opacity:0.3;}
+    100%{opacity:0.25;}
+}
+
+.container{
+    background:#5a3e2b;
+    padding:40px;
+    border-radius:10px;
+    box-shadow:0 0 60px rgba(0,0,0,0.8);
+    text-align:center;
+}
+
+/* ENVELOPE */
+.envelope{
+    width:320px;
+    height:200px;
+    background:#c8a97e;
+    position:relative;
+    margin:auto;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+.flap{
+    width:0;
+    height:0;
+    border-left:160px solid transparent;
+    border-right:160px solid transparent;
+    border-bottom:110px solid #b89063;
     position:absolute;
-    bottom:20px;
+    top:-110px;
+    transform-origin:bottom;
+    transition:1.2s ease;
+}
+
+.wax{
+    width:55px;
+    height:55px;
+    background:#7b0000;
+    border-radius:50%;
+    position:absolute;
+    top:75px;
+    left:132px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#f5d6d6;
+    font-size:22px;
+    box-shadow:inset 0 -5px 10px rgba(0,0,0,0.6);
+    transition:1s;
+}
+
+.melt{
+    animation:melt 1s forwards;
+}
+
+@keyframes melt{
+    to{ transform:scaleY(0.2); opacity:0; }
+}
+
+.letter{
+    width:280px;
+    height:170px;
+    background:#f4e7c5;
+    position:absolute;
+    top:15px;
+    left:20px;
+    padding:20px;
+    transform:translateY(160px);
+    transition:1.2s ease;
+    font-size:18px;
+    line-height:1.4;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.open .flap{ transform:rotateX(180deg); }
+.open .letter{ transform:translateY(-130px); }
+
+h2{
+    font-family:'Great Vibes', cursive;
+    font-size:36px;
+    color:#f4e7c5;
+}
+
+button{
+    padding:10px 25px;
+    margin:10px;
+    background:#7b0000;
+    color:#fff;
+    border:none;
+    font-family:'Cormorant Garamond';
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{ background:#a30000; }
+
+.gift{
+    width:113px;
+    height:113px;
+    background:#7b0000;
+    margin:auto;
+    margin-top:10px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:40px;
+    cursor:pointer;
+}
+
+@media(max-width:480px){
+    .container{padding:20px;}
+    .envelope{width:260px;height:170px;}
+    .letter{width:220px;height:140px;font-size:16px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio src="music.mp3" autoplay loop></audio>
+<audio id="openSound" src="open.mp3"></audio>
+
+<div class="container">
+
+<div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="wax" id="wax">❤</div>
+    <div class="letter">
+Hai Lina, sehat selalu ya.  
+Aku mau ngasih kamu momen manis kayak di film film.  
+
+Happy Valentane Single People, hihihi  
+
+BTW, Aku kangeenn beetttttt loh!!
+
+<div class="gift" onclick="alert('🎁 Hadiah: Pelukan Virtual 100x 🤗')">🎁</div>
+    </div>
+</div>
+
+<h2>Aku punya surat buat Kamu. Dibuka ya!</h2>
+
+<button onclick="openEnvelope()">Buka Surat</button>
+
+</div>
+
+<script>
+function openEnvelope(){
+    document.getElementById("wax").classList.add("melt");
+    setTimeout(()=>{
+        document.getElementById("envelope").classList.add("open");
+        document.getElementById("openSound").play();
+    },1000);
+}
+</script>
+
+</body>
+</html>    bottom:20px;
     width:20px;
     height:80px;
     background:#fff3c4;
